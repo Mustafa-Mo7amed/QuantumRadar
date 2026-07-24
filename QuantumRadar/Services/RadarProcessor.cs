@@ -17,7 +17,7 @@ public class RadarProcessor
         _violations = new Dictionary<string, int>();
     }
 
-    public string Process(RadarReading reading)
+    public void Process(RadarReading reading)
     {
         decimal totalFineAmount = 0m;
         foreach (var rule in _rules)
@@ -42,27 +42,25 @@ public class RadarProcessor
         if (totalFineAmount > 0)
         {
             var fineStringBuilder = new StringBuilder();
-            fineStringBuilder.Append($"Trafic Fine for car {reading.PlateNumber}\n");
-            fineStringBuilder.Append($"Total amount: {totalFineAmount} EGP\n");
-            fineStringBuilder.Append("Violations:\n");
+            Console.WriteLine($"Trafic Fine for car {reading.PlateNumber}");
+            Console.WriteLine($"Total amount: {totalFineAmount} EGP");
+            Console.WriteLine("Violations:");
 
             foreach (var rule in _rules)
             {
                 var violation = rule.Evaluate(reading);
                 if (violation is not null)
                 {
-                    fineStringBuilder.Append($"- {violation.RuleBroken} : {violation.FineAmount} EGP\n");
+                    Console.WriteLine($"- {violation.RuleBroken} : {violation.FineAmount} EGP");
                 }
             }
 
-            fineStringBuilder.Append('\n');
+            Console.WriteLine();
 
             _fines.Add(new KeyValuePair<string, decimal>(reading.PlateNumber, totalFineAmount));
-
-            return fineStringBuilder.ToString();
         }
 
-        return "No violations detected\n";
+        Console.WriteLine("No violations detected");
     }
 
     public IEnumerable<KeyValuePair<string, decimal>>? GetAllFines()

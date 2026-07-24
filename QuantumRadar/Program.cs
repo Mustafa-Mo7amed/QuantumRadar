@@ -25,10 +25,10 @@ class Program
         var reading4 = new RadarReading("ABC963", DateTimeOffset.Now, VehicleType.Private, 40, SeatbeltStatus.Fastened);
 
         var radarProcessor = new RadarProcessor(activeRules);
-        Console.WriteLine(radarProcessor.Process(reading1));
-        Console.WriteLine(radarProcessor.Process(reading2));
-        Console.WriteLine(radarProcessor.Process(reading3));
-        Console.WriteLine(radarProcessor.Process(reading4));
+        radarProcessor.Process(reading1);
+        radarProcessor.Process(reading2);
+        radarProcessor.Process(reading3);
+        radarProcessor.Process(reading4);
 
         var fines = radarProcessor.GetAllFines();
         foreach (var fine in fines)
